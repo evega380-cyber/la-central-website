@@ -545,3 +545,8 @@
 .footer-contact{display:flex;flex-direction:column;align-items:center;gap:5px;font-style:normal;font-size:13px;line-height:1.5}
 .footer-contact a{color:#d5dce2;text-decoration:none}
 .footer-contact a:hover,.footer-contact a:focus-visible{color:var(--yellow);text-decoration:underline}
+
+/* Center the homepage vision slogan across the entire footer. */
+.home-footer .footer-slogan{grid-column:1/-1;justify-self:center;width:100%;text-align:center;margin:0;line-height:1.65}
+.home-footer>small{grid-column:1/-1;justify-self:center;text-align:center}
+.home-footer{row-gap:18px}
