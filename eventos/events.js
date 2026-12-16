@@ -19,7 +19,21 @@ return '<article class="reg-card">'+img+'<div class="reg-body"><span class="reg-
 }catch{target.innerHTML='<p class="status">No pudimos cargar las inscripciones. <a class="fallback" href="'+HOME+'" target="_blank" rel="noopener noreferrer">Ver Church Center →</a></p>'}}
 const now=new Date();const easternParts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);const easternValues=Object.fromEntries(easternParts.filter(p=>p.type!=="literal").map(p=>[p.type,Number(p.value)]));const {year:y,month:m,day:d}=easternValues;
 let shown=new Date(y,m-1,1);const grid=document.getElementById("calendar-grid"),label=document.getElementById("month-label"),status=document.getElementById("calendar-status");
-const MONTH_THEMES={"2026-12":"Firmeza en Cristo"};
+const MONTH_THEMES={
+  "2026-12": "Firmeza en Cristo",
+  "2027-01": "Edifiquemos las Bases del Año",
+  "2027-02": "Edificados con la Misión",
+  "2027-03": "Edificados por el Sacrificio de Cristo",
+  "2027-04": "Edificando la Salud Integral",
+  "2027-05": "Edificación y Formación Familiar",
+  "2027-06": "Edificando la Identidad y el Carácter Cristiano",
+  "2027-07": "Edificando el Legado con Propósito",
+  "2027-08": "Edificando con el Diseño Divino",
+  "2027-09": "Edificando con la Verdad",
+  "2027-10": "Edificados para Valorar el Ministerio",
+  "2027-11": "Edifiquemos con Gratitud",
+  "2027-12": "Una Iglesia Edificada en Cristo"
+};
 function monthKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")}
 function render(events){const year=shown.getFullYear(),month=shown.getMonth(),start=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();
 const byDay=new Map();for(const ev of events){const date=String(ev.startsAt||"").slice(0,10),day=Number(date.slice(8,10));if(date.slice(0,7)!==monthKey(shown)||!day)continue;if(!byDay.has(day))byDay.set(day,[]);byDay.get(day).push(ev)}
