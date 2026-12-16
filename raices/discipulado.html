@@ -43,29 +43,20 @@
       margin: 38px 0 12px;
     }
 
-    .coming-soon {
+    .media {
       aspect-ratio: 16 / 9;
-      min-height: 260px;
       background: #202a1c;
       border: 1px solid #566047;
       margin: 22px 0 38px;
-      display: grid;
-      place-items: center;
-      color: #d8ddce;
-      text-align: center;
-      padding: 24px;
+      overflow: hidden;
     }
 
-    .coming-soon b {
+    .media iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
       display: block;
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(26px, 4vw, 36px);
-      margin-bottom: 12px;
-    }
-
-    .coming-soon span {
-      display: block;
-      font-size: 16px;
+      background: #111;
     }
 
     .next {
@@ -79,7 +70,6 @@
 
     @media (max-width: 600px) {
       .next { flex-direction: column; }
-      .coming-soon { aspect-ratio: auto; }
     }
   </style>
 </head>
@@ -124,14 +114,16 @@
       desarrollando tu vida cristiana.
     </p>
 
-    <!-- Teaching content will be added later -->
-    <div class="coming-soon">
-      <div>
-        <b>Contenido próximamente</b>
-        <span>
-          Estamos preparando esta etapa de tu camino.
-        </span>
-      </div>
+    <h3>Mira el video</h3>
+    <div class="media">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/LF6Ng9Tx-Vw"
+        title="Discipulado | Raíces"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
     </div>
 
     <div class="next">
