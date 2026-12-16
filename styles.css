@@ -550,3 +550,9 @@
 .home-footer .footer-slogan{grid-column:1/-1;justify-self:center;width:100%;text-align:center;margin:0;line-height:1.65}
 .home-footer>small{grid-column:1/-1;justify-self:center;text-align:center}
 .home-footer{row-gap:18px}
+
+/* Center and highlight the homepage beliefs link at every screen size. */
+.vision > .actions{justify-content:center;align-items:center;margin-top:36px}
+.vision > .actions > .btn[href="/en-que-creemos/"]{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:62px;padding:20px 38px;background:var(--yellow);color:var(--navy);border:2px solid var(--yellow);border-radius:8px;font-size:clamp(16px,2vw,19px);line-height:1.3;text-align:center;box-shadow:0 8px 26px rgba(245,207,27,.24)}
+.vision > .actions > .btn[href="/en-que-creemos/"]:hover{background:#ffe45c;border-color:#ffe45c}
+.vision > .actions > .btn[href="/en-que-creemos/"]:focus-visible{outline:3px solid #fff;outline-offset:5px}
