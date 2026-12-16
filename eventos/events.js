@@ -19,6 +19,7 @@ return '<article class="reg-card">'+img+'<div class="reg-body"><span class="reg-
 }catch{target.innerHTML='<p class="status">No pudimos cargar las inscripciones. <a class="fallback" href="'+HOME+'" target="_blank" rel="noopener noreferrer">Ver Church Center →</a></p>'}}
 const now=new Date();const easternParts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);const easternValues=Object.fromEntries(easternParts.filter(p=>p.type!=="literal").map(p=>[p.type,Number(p.value)]));const {year:y,month:m,day:d}=easternValues;
 let shown=new Date(y,m-1,1);const grid=document.getElementById("calendar-grid"),label=document.getElementById("month-label"),status=document.getElementById("calendar-status");
+const MONTH_THEMES={"2026-12":"Firmeza en Cristo"};
 function monthKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")}
 function render(events){const year=shown.getFullYear(),month=shown.getMonth(),start=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();
 const byDay=new Map();for(const ev of events){const date=String(ev.startsAt||"").slice(0,10),day=Number(date.slice(8,10));if(date.slice(0,7)!==monthKey(shown)||!day)continue;if(!byDay.has(day))byDay.set(day,[]);byDay.get(day).push(ev)}
@@ -26,7 +27,7 @@ let html="";const cells=Math.ceil((start+days)/7)*7;for(let i=0;i<cells;i++){con
 const today=year===y&&month===m-1&&day===d;html+='<div class="day'+(today?" today":"")+'"><span class="num">'+day+'</span>';
 for(const ev of byDay.get(day)||[]){html+='<a class="event-chip" href="'+escapeHtml(safeUrl(ev.url))+'" target="_blank" rel="noopener noreferrer" title="'+escapeHtml(ev.name)+'">'+escapeHtml(ev.name)+'</a>'}html+='</div>'}grid.innerHTML=html}
 let requestId=0;
-async function loadMonth(){const id=++requestId;label.textContent=new Intl.DateTimeFormat("es-US",{month:"long",year:"numeric"}).format(shown);status.textContent="Cargando eventos publicados...";render([]);
+async function loadMonth(){const id=++requestId;label.textContent=new Intl.DateTimeFormat("es-US",{month:"long",year:"numeric"}).format(shown);const theme=document.getElementById("month-theme");if(theme){theme.textContent=MONTH_THEMES[monthKey(shown)]||"";theme.hidden=!theme.textContent}status.textContent="Cargando eventos publicados...";render([]);
 try{const response=await fetch("/api/events-page-calendar?month="+monthKey(shown));if(!response.ok)throw Error("API");const data=await response.json();if(id!==requestId)return;const events=data.events||[];render(events);status.textContent=events.length?events.length+" evento(s) publicado(s) este mes. Selecciona uno para ver detalles.":"No hay eventos publicados para este mes."}
 catch{if(id!==requestId)return;status.innerHTML='No pudimos cargar el calendario. <a class="fallback" href="'+HOME+'" target="_blank" rel="noopener noreferrer">Ver Church Center →</a>'}}
 document.getElementById("prev").addEventListener("click",()=>{shown=new Date(shown.getFullYear(),shown.getMonth()-1,1);loadMonth()});
