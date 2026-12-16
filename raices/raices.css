@@ -603,3 +603,23 @@ footer a {
 .pastor-welcome .btn {
   margin-top: 8px;
 }
+
+/* Official logo beside the homepage welcome heading. */
+.home-hero { gap: 48px; justify-content: space-between; }
+.home-hero .hero-copy { flex: 1; min-width: 0; }
+.home-hero .hero-logo {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: clamp(260px, 30vw, 420px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #f7f1e5;
+  border-radius: 50%;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .22);
+}
+@media (max-width: 1000px) {
+  .home-hero { flex-direction: column; align-items: flex-start; gap: 36px; }
+  .home-hero .hero-logo { align-self: center; width: min(320px, 76vw); }
+}
