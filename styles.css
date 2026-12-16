@@ -538,3 +538,10 @@
 .prayer-content .eyebrow{text-shadow:0 2px 8px rgba(0,0,0,.7)}
 @media(max-width:850px){.prayer{display:flex;min-height:390px;padding:60px 6vw}.prayer-art{background-image:linear-gradient(90deg,rgba(4,15,26,.93),rgba(4,15,26,.66)),url("/necesitas%20oracion.png")}}
 @media(max-width:540px){.prayer{min-height:365px;padding:46px 24px}.prayer-content h2{font-size:clamp(45px,11vw,62px);margin:12px 0}.prayer-content p:not(.eyebrow){font-size:14px;line-height:1.55}.prayer-content .btn{margin-top:10px}}
+
+/* Homepage footer contact details, directly below social links. */
+.footer-info{min-width:0;text-align:center}
+.footer-info .footer-socials{margin:0 0 12px}
+.footer-contact{display:flex;flex-direction:column;align-items:center;gap:5px;font-style:normal;font-size:13px;line-height:1.5}
+.footer-contact a{color:#d5dce2;text-decoration:none}
+.footer-contact a:hover,.footer-contact a:focus-visible{color:var(--yellow);text-decoration:underline}
